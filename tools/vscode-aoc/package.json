@@ -1,0 +1,42 @@
+{
+  "name": "aoc-sidebar",
+  "displayName": "Advent of Code (perso)",
+  "description": "Barre latérale : nouveau jour, fetch, tests, exécution, submit",
+  "version": "0.1.0",
+  "publisher": "swann",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/Swannbm/adventofcode" },
+  "engines": { "vscode": "^1.80.0" },
+  "main": "./extension.js",
+  "activationEvents": ["workspaceContains:**/aoc.py"],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [{ "id": "aoc", "title": "Advent of Code", "icon": "media/star.svg" }]
+    },
+    "views": {
+      "aoc": [{ "id": "aoc.actions", "name": "Actions" }]
+    },
+    "commands": [
+      { "command": "aoc.newDay", "title": "AoC: Ajouter le jour suivant", "icon": "$(add)" },
+      { "command": "aoc.fetch", "title": "AoC: Collecter (énoncé + input)", "icon": "$(cloud-download)" },
+      { "command": "aoc.addTest", "title": "AoC: Ajouter un jeu de test", "icon": "$(beaker)" },
+      { "command": "aoc.run", "title": "AoC: Exécuter" },
+      { "command": "aoc.pickDay", "title": "AoC: Choisir le jour", "icon": "$(calendar)" },
+      { "command": "aoc.refresh", "title": "AoC: Rafraîchir", "icon": "$(refresh)" }
+    ],
+    "menus": {
+      "view/title": [
+        { "command": "aoc.pickDay", "when": "view == aoc.actions", "group": "navigation@1" },
+        { "command": "aoc.refresh", "when": "view == aoc.actions", "group": "navigation@2" }
+      ],
+      "commandPalette": [{ "command": "aoc.run", "when": "false" }]
+    },
+    "configuration": {
+      "title": "Advent of Code",
+      "properties": {
+        "aoc.python": { "type": "string", "default": "python3", "description": "Interpréteur Python" },
+        "aoc.yearFolder": { "type": "string", "default": "", "description": "Dossier de l'année (vide = dossier numérique le plus récent contenant aoc.py)" }
+      }
+    }
+  }
+}
