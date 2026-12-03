@@ -128,3 +128,12 @@ dmypy.json
 # Pyre type checker
 .pyre/
 .cookie_value
+
+# Advent of Code : l'auteur demande de ne pas publier les inputs ni les énoncés
+input*.txt
+inputs/
+puzzle.html
+puzzle.md
+
+# Paquet de l’extension VS Code locale
+*.vsix
