@@ -9,6 +9,7 @@ import argparse
 import html
 import json
 import re
+import textwrap
 import time
 import urllib.error
 import urllib.parse
@@ -114,6 +115,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from aoc import lines, solve  # noqa: E402
 
 # Exemples de puzzle.md : {{partie: [(input, réponse attendue), ...]}}
+# (les \"\"\"...\"\"\" indentés sont dé-indentés automatiquement)
 TESTS = {{
     1: [
         # ("exemple", 42),
@@ -297,6 +299,8 @@ def _run_tests(part, func, tests):
         return True  # on ne bloque pas le vrai input pour autant
     all_ok = True
     for text, expected in tests:
+        # permet d'écrire les exemples en """...""" indentés dans TESTS
+        text = textwrap.dedent(text).strip("\n") + "\n"
         result, elapsed = _timed(func, text)
         ok = str(result) == str(expected)
         all_ok &= ok

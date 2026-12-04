@@ -1,5 +1,5 @@
 // Extension locale Advent of Code : un panneau dans la barre d'activité qui pilote
-// <année>/fetch.py et <année>/day_N/code.py (voir aoc.py). Pas de build : JS brut.
+// <année>/fetch.py et <année>/day_N/code.py (voir aoc.py) ; code.py est lancé sous debugpy. Pas de build : JS brut.
 const vscode = require("vscode");
 const fs = require("fs");
 const path = require("path");
@@ -44,26 +44,31 @@ function currentDay() {
 }
 
 const dayDir = (day) => path.join(yearDir(), `day_${day}`);
-const python = () => vscode.workspace.getConfiguration("aoc").get("python") || "python3";
+const python = () => vscode.workspace.getConfiguration("aoc").get("python") || "python3"; // pour fetch.py
 
 // --- Exécution ---------------------------------------------------------------
-function terminal() {
-  const existing = vscode.window.terminals.find((t) => t.name === "AoC");
-  return existing ?? vscode.window.createTerminal({ name: "AoC" });
-}
-
-function runInTerminal(day, args) {
+function runInDebugger(day, args) {
   const code = path.join(dayDir(day), "code.py");
   if (!fs.existsSync(code)) {
     vscode.window.showErrorMessage(`${code} introuvable`);
     return;
   }
-  vscode.workspace.saveAll(false).then(() => {
-    const t = terminal();
-    t.show(true);
-    const quote = (s) => `'${s.replace(/'/g, `'\\''`)}'`;
-    t.sendText(`cd ${quote(dayDir(day))} && ${python()} code.py ${args.join(" ")}`);
-  });
+  const config = {
+    name: `AoC jour ${day} ${args.join(" ")}`,
+    type: "debugpy",
+    request: "launch",
+    program: code,
+    cwd: dayDir(day),
+    args,
+    console: "integratedTerminal",
+    justMyCode: true,
+  };
+  // vide = interpréteur sélectionné dans VS Code (extension Python)
+  const conf = vscode.workspace.getConfiguration("aoc").get("python");
+  if (conf) config.python = conf;
+  vscode.workspace.saveAll(false).then(() =>
+    vscode.debug.startDebugging(vscode.workspace.workspaceFolders?.[0], config)
+  );
 }
 
 function runFetch(args, title) {
@@ -238,7 +243,7 @@ function activate(context) {
   reg("aoc.addTest", () => addTest(refresh));
   reg("aoc.pickDay", () => pickDay(refresh));
   reg("aoc.refresh", refresh);
-  reg("aoc.run", (args) => { const d = currentDay(); if (d) runInTerminal(d, args); });
+  reg("aoc.run", (args) => { const d = currentDay(); if (d) runInDebugger(d, args); });
 
   const watcher = vscode.workspace.createFileSystemWatcher("**/day_*/**");
   watcher.onDidCreate(refresh); watcher.onDidDelete(refresh);

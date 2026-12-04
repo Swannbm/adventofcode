@@ -2,41 +2,112 @@
   "name": "aoc-sidebar",
   "displayName": "Advent of Code (perso)",
   "description": "Barre latérale : nouveau jour, fetch, tests, exécution, submit",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "publisher": "swann",
   "license": "MIT",
-  "repository": { "type": "git", "url": "https://github.com/Swannbm/adventofcode" },
-  "engines": { "vscode": "^1.80.0" },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Swannbm/adventofcode"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
   "main": "./extension.js",
-  "activationEvents": ["workspaceContains:**/aoc.py"],
+  "activationEvents": [
+    "workspaceContains:**/aoc.py"
+  ],
   "contributes": {
     "viewsContainers": {
-      "activitybar": [{ "id": "aoc", "title": "Advent of Code", "icon": "media/star.svg" }]
+      "activitybar": [
+        {
+          "id": "aoc",
+          "title": "Advent of Code",
+          "icon": "media/star.svg"
+        }
+      ]
     },
     "views": {
-      "aoc": [{ "id": "aoc.actions", "name": "Actions" }]
+      "aoc": [
+        {
+          "id": "aoc.actions",
+          "name": "Actions",
+          "when": "config.aoc.enabled"
+        }
+      ]
     },
     "commands": [
-      { "command": "aoc.newDay", "title": "AoC: Ajouter le jour suivant", "icon": "$(add)" },
-      { "command": "aoc.fetch", "title": "AoC: Collecter (énoncé + input)", "icon": "$(cloud-download)" },
-      { "command": "aoc.addTest", "title": "AoC: Ajouter un jeu de test", "icon": "$(beaker)" },
-      { "command": "aoc.run", "title": "AoC: Exécuter" },
-      { "command": "aoc.pickDay", "title": "AoC: Choisir le jour", "icon": "$(calendar)" },
-      { "command": "aoc.refresh", "title": "AoC: Rafraîchir", "icon": "$(refresh)" }
+      {
+        "command": "aoc.newDay",
+        "title": "AoC: Ajouter le jour suivant",
+        "icon": "$(add)"
+      },
+      {
+        "command": "aoc.fetch",
+        "title": "AoC: Collecter (énoncé + input)",
+        "icon": "$(cloud-download)"
+      },
+      {
+        "command": "aoc.addTest",
+        "title": "AoC: Ajouter un jeu de test",
+        "icon": "$(beaker)"
+      },
+      {
+        "command": "aoc.run",
+        "title": "AoC: Exécuter"
+      },
+      {
+        "command": "aoc.pickDay",
+        "title": "AoC: Choisir le jour",
+        "icon": "$(calendar)"
+      },
+      {
+        "command": "aoc.refresh",
+        "title": "AoC: Rafraîchir",
+        "icon": "$(refresh)"
+      }
     ],
     "menus": {
       "view/title": [
-        { "command": "aoc.pickDay", "when": "view == aoc.actions", "group": "navigation@1" },
-        { "command": "aoc.refresh", "when": "view == aoc.actions", "group": "navigation@2" }
+        {
+          "command": "aoc.pickDay",
+          "when": "view == aoc.actions",
+          "group": "navigation@1"
+        },
+        {
+          "command": "aoc.refresh",
+          "when": "view == aoc.actions",
+          "group": "navigation@2"
+        }
       ],
-      "commandPalette": [{ "command": "aoc.run", "when": "false" }]
+      "commandPalette": [
+        {
+          "command": "aoc.run",
+          "when": "false"
+        }
+      ]
     },
     "configuration": {
       "title": "Advent of Code",
       "properties": {
-        "aoc.python": { "type": "string", "default": "python3", "description": "Interpréteur Python" },
-        "aoc.yearFolder": { "type": "string", "default": "", "description": "Dossier de l'année (vide = dossier numérique le plus récent contenant aoc.py)" }
+        "aoc.enabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Affiche le panneau Advent of Code (à mettre à true dans le .vscode/settings.json du dépôt AoC)"
+        },
+        "aoc.python": {
+          "type": "string",
+          "default": "",
+          "description": "Interpréteur Python (vide = celui sélectionné dans VS Code pour le debug, python3 pour fetch.py)"
+        },
+        "aoc.yearFolder": {
+          "type": "string",
+          "default": "",
+          "description": "Dossier de l'année (vide = dossier numérique le plus récent contenant aoc.py)"
+        }
       }
     }
-  }
+  },
+  "extensionDependencies": [
+    "ms-python.debugpy"
+  ]
 }
